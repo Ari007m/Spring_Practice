@@ -1,9 +1,11 @@
 package com.example.demo.service;
 
+import com.example.demo.dto.UserWithOrdersCache;
 import com.example.demo.model.Orders;
 import com.example.demo.model.User;
 import com.example.demo.respository.UserRepo;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +18,8 @@ import java.util.concurrent.CompletableFuture;
 public class UserService {
 
     private final UserRepo userRepo;
+    private final UserCacheService userCacheService;
+
     @Async
     public CompletableFuture<String> getUser() {
 
@@ -38,15 +42,17 @@ public class UserService {
         userRepo.delete(user);
     }
 
-    public String nPlus1(){
+    public String nPlus1() {
 
-        List<User>  users = userRepo.findAllWithOrders();
+        List<UserWithOrdersCache> users =
+                userCacheService.getUsersWithOrders();
 
-        for (User user : users) {
-            System.out.println(user.getName());
+        for (UserWithOrdersCache user : users) {
 
-            for(Orders order :  user.getOrders()){
-                System.out.println(order.getProductName());
+            System.out.println(user.name());
+
+            for (String product : user.products()) {
+                System.out.println(product);
             }
 
             System.out.println();
