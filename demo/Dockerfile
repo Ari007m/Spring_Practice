@@ -8,17 +8,22 @@ RUN mvn clean package -DskipTests -B
 
 # Stage 2: Analyze the jar and build a custom JRE with jlink
 FROM amazoncorretto:21-alpine-jdk AS jre-build
+
 RUN apk add --no-cache binutils
+
 WORKDIR /app
+
 COPY --from=build /app/target/*.jar app.jar
+
 RUN jdeps \
     --multi-release 21 \
     --ignore-missing-deps \
     --recursive \
     --print-module-deps \
     app.jar > /modules.txt
+
 RUN jlink \
-    --add-modules java.base,java.compiler,java.desktop,java.instrument,java.logging,java.management,java.naming,java.security.jgss,java.sql,java.xml,jdk.unsupported,jdk.crypto.ec \
+    --add-modules java.base,java.compiler,java.desktop,java.instrument,java.logging,java.management,java.naming,java.security.jgss,java.sql,java.xml,jdk.unsupported,jdk.crypto.ec,jdk.net \
     --strip-debug \
     --no-man-pages \
     --no-header-files \
