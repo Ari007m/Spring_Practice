@@ -5,6 +5,9 @@ import com.example.demo.exceptions.ProductNotFoundException;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+
 @RestController
 @RequestMapping("/test")
 public class TestController {
@@ -47,5 +50,13 @@ public class TestController {
     @PostMapping("/user")
     public String createUser(@Valid @RequestBody UserRequest request) {
         return "User created";
+    }
+
+    @GetMapping("/")
+    public String home() throws UnknownHostException {
+        InetAddress address = InetAddress.getLocalHost();
+
+        return "Hostname: " + address.getHostName()
+                + ", IP: " + address.getHostAddress();
     }
 }
