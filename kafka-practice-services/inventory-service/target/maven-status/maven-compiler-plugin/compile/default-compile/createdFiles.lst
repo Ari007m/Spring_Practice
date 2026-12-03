@@ -1,0 +1,11 @@
+com/practice/inventory/entity/Product.class
+com/practice/inventory/repository/ProductRepository.class
+com/practice/inventory/exception/ApiExceptionHandler.class
+com/practice/inventory/dto/ProductResponse.class
+com/practice/inventory/controller/InventoryController.class
+com/practice/inventory/exception/ProductNotFoundException.class
+com/practice/inventory/exception/InsufficientStockException.class
+com/practice/inventory/dto/ReservationResponse.class
+com/practice/inventory/service/InventoryService.class
+com/practice/inventory/dto/CreateProductRequest.class
+com/practice/inventory/InventoryServiceApplication.class
