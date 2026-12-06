@@ -2,11 +2,13 @@ package com.practice.order.service;
 
 import com.practice.order.dto.*;
 import com.practice.order.entity.CustomerOrder;
+import com.practice.order.event.OrderCreatedEvent;
 import com.practice.order.repository.OrderRepository;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
+import java.time.Instant;
 import java.util.List;
 
 @Service
@@ -14,13 +16,16 @@ public class OrderService {
     private final OrderRepository repository;
     private final RestClient inventoryClient;
     private final RestClient notificationClient;
+    private final OrderEventProducer orderEventProducer;
 
     public OrderService(OrderRepository repository,
                         @Qualifier("inventoryRestClient") RestClient inventoryClient,
-                        @Qualifier("notificationRestClient") RestClient notificationClient) {
+                        @Qualifier("notificationRestClient") RestClient notificationClient,
+                        OrderEventProducer orderEventProducer) {
         this.repository = repository;
         this.inventoryClient = inventoryClient;
         this.notificationClient = notificationClient;
+        this.orderEventProducer = orderEventProducer;
     }
 
     public OrderResponse create(CreateOrderRequest request) {
@@ -42,6 +47,13 @@ public class OrderService {
                 .retrieve()
                 .toBodilessEntity();
 
+        orderEventProducer.publishOrderCreatedEvent(
+                new OrderCreatedEvent(
+                        saved.getId().toString(),
+                        "ORDER_CREATED",
+                        Instant.now()
+                )
+        );
         return toResponse(saved);
     }
 
