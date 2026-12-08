@@ -30,27 +30,30 @@ public class OrderService {
 
     public OrderResponse create(CreateOrderRequest request) {
         // Synchronous service-to-service REST call. You will later replace this flow with Kafka.
-        inventoryClient.post()
-                .uri("/api/inventory/products/{productId}/reserve?quantity={quantity}",
-                        request.productId(), request.quantity())
-                .retrieve()
-                .body(ReservationResponse.class);
+//        inventoryClient.post()
+//                .uri("/api/inventory/products/{productId}/reserve?quantity={quantity}",
+//                        request.productId(), request.quantity())
+//                .retrieve()
+//                .body(ReservationResponse.class);
 
         CustomerOrder saved = repository.save(new CustomerOrder(
                 request.productId(), request.quantity(), request.customerEmail()));
 
         // Another synchronous REST call, intentionally left for your Kafka implementation.
-        notificationClient.post()
-                .uri("/api/notifications")
-                .body(new NotificationRequest(request.customerEmail(),
-                        "Your order " + saved.getId() + " has been created."))
-                .retrieve()
-                .toBodilessEntity();
+//        notificationClient.post()
+//                .uri("/api/notifications")
+//                .body(new NotificationRequest(request.customerEmail(),
+//                        "Your order " + saved.getId() + " has been created."))
+//                .retrieve()
+//                .toBodilessEntity();
 
         orderEventProducer.publishOrderCreatedEvent(
                 new OrderCreatedEvent(
                         saved.getId().toString(),
                         "ORDER_CREATED",
+                        request.customerEmail(),
+                        request.productId(),
+                        request.quantity(),
                         Instant.now()
                 )
         );

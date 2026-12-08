@@ -26,7 +26,7 @@ spring:
         spring.json.use.type.headers: false
 
     listener:
-      ack-mode: manual
+      ack-mode: manual_immediate
 
 management:
   endpoints:
