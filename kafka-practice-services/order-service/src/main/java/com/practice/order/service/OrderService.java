@@ -38,7 +38,7 @@ public class OrderService {
 
         CustomerOrder saved = repository.save(new CustomerOrder(
                 request.productId(), request.quantity(), request.customerEmail()));
-
+fh
         // Another synchronous REST call, intentionally left for your Kafka implementation.
 //        notificationClient.post()
 //                .uri("/api/notifications")
