@@ -19,6 +19,19 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 
+    consumer:
+      group-id: order-group
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.value.default.type: com.practice.order.event.InventoryResultEvent
+        spring.json.trusted.packages: com.practice.order.event
+        spring.json.use.type.headers: false
+
+    listener:
+      ack-mode: manual_immediate
+
 services:
   inventory:
     base-url: http://localhost:8082

@@ -36,4 +36,6 @@ public class CustomerOrder {
     public String getCustomerEmail() { return customerEmail; }
     public String getStatus() { return status; }
     public LocalDateTime getCreatedAt() { return createdAt; }
+
+    public void setStatus(String status) { this.status = status; }
 }
