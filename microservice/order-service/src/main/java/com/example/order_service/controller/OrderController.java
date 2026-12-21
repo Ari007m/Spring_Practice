@@ -4,6 +4,9 @@ import com.example.order_service.dto.OrderResponseDTO;
 import com.example.order_service.dto.ProductDTO;
 import com.example.order_service.entity.Order;
 import com.example.order_service.repository.OrderRepository;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
+import io.github.resilience4j.retry.annotation.Retry;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,6 +24,9 @@ public class OrderController {
     private final WebClient.Builder webClientBuilder;
 
     @PostMapping("/place-order")
+//    @CircuitBreaker(name = "order_service", fallbackMethod = "fallbackMethod")
+//    @Retry(name = "order_service")
+    @RateLimiter(name = "order_service")
     public Mono<ResponseEntity<OrderResponseDTO>> placeOrder(@RequestBody Order order) {
         return webClientBuilder.build()
                 .get()
@@ -44,5 +50,9 @@ public class OrderController {
     @GetMapping
     public List getAllOrders() {
         return orderRepository.findAll();
+    }
+
+    public String fallbackMethod(Exception e){
+        return "fallback method from order service";
     }
 }
