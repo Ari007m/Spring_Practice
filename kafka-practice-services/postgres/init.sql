@@ -1,7 +1,7 @@
 CREATE DATABASE order_db;
 CREATE DATABASE inventory_db;
 CREATE DATABASE notification_db;
-
+CREATE DATABASE saga_db;
 
 --INSERT INTO products (name, available_quantity)
 --VALUES

@@ -26,7 +26,7 @@ public class CustomerOrder {
         this.productId = productId;
         this.quantity = quantity;
         this.customerEmail = customerEmail;
-        this.status = "CREATED";
+        this.status = "PENDING";
         this.createdAt = LocalDateTime.now();
     }
 
