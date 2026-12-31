@@ -1,11 +1,10 @@
 package com.practice.inventory.service;
 
 import com.practice.inventory.event.*;
-import com.practice.inventory.dto.ReservationResponse;
-import com.practice.inventory.entity.Product;
 import com.practice.inventory.exception.InsufficientStockException;
 import com.practice.inventory.exception.ProductNotFoundException;
 import com.practice.inventory.repository.ProductRepository;
+import com.practice.inventory.event.InventoryResultEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
